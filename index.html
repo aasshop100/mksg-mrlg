@@ -909,23 +909,78 @@
       color: var(--gold);
     }
 
-    /* ── FADE IN ── */
+    /* ── SCROLL ANIMATIONS ── */
+
+    /* Base — fade up (default) */
     .fade-in {
       opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(0.22,1,0.36,1), transform 0.8s cubic-bezier(0.22,1,0.36,1);
     }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
 
-    .fade-in.visible {
-      opacity: 1;
-      transform: translateY(0);
+    /* Slide from left */
+    .slide-left {
+      opacity: 0;
+      transform: translateX(-60px);
+      transition: opacity 0.9s cubic-bezier(0.22,1,0.36,1), transform 0.9s cubic-bezier(0.22,1,0.36,1);
     }
+    .slide-left.visible { opacity: 1; transform: translateX(0); }
 
+    /* Slide from right */
+    .slide-right {
+      opacity: 0;
+      transform: translateX(60px);
+      transition: opacity 0.9s cubic-bezier(0.22,1,0.36,1), transform 0.9s cubic-bezier(0.22,1,0.36,1);
+    }
+    .slide-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* Scale up */
+    .scale-in {
+      opacity: 0;
+      transform: scale(0.88);
+      transition: opacity 0.8s cubic-bezier(0.22,1,0.36,1), transform 0.8s cubic-bezier(0.22,1,0.36,1);
+    }
+    .scale-in.visible { opacity: 1; transform: scale(1); }
+
+    /* Fade up with clip (reveal wipe) */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(50px);
+      clip-path: inset(0 0 100% 0);
+      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22,1,0.36,1), clip-path 0.9s cubic-bezier(0.22,1,0.36,1);
+    }
+    .reveal-up.visible { opacity: 1; transform: translateY(0); clip-path: inset(0 0 0% 0); }
+
+    /* Gold line draw */
+    .line-draw {
+      opacity: 0;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: opacity 0.5s ease, transform 0.8s cubic-bezier(0.22,1,0.36,1);
+    }
+    .line-draw.visible { opacity: 1; transform: scaleX(1); }
+
+    /* Stagger delays */
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.4s; }
+    .delay-5 { transition-delay: 0.5s; }
+    .delay-6 { transition-delay: 0.6s; }
+
+    /* Keep old class names working */
     .fade-in-delay-1 { transition-delay: 0.1s; }
     .fade-in-delay-2 { transition-delay: 0.2s; }
     .fade-in-delay-3 { transition-delay: 0.3s; }
     .fade-in-delay-4 { transition-delay: 0.4s; }
     .fade-in-delay-5 { transition-delay: 0.5s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in, .slide-left, .slide-right, .scale-in, .reveal-up, .line-draw {
+        transition: none; opacity: 1; transform: none; clip-path: none;
+      }
+    }
 
     /* ── MOBILE MENU ── */
     .mobile-menu {
@@ -1054,10 +1109,10 @@
   <section class="about" id="about">
     <div class="section-inner">
       <div class="about-grid">
-        <div class="about-text fade-in">
-          <p class="section-label">Our Story</p>
-          <h2 class="section-title">A <em>Scent-Blending</em><br>Experience Like No Other</h2>
-          <div class="gold-divider"></div>
+        <div class="about-text slide-left">
+          <p class="section-label reveal-up">Our Story</p>
+          <h2 class="section-title slide-left delay-1">A <em>Scent-Blending</em><br>Experience Like No Other</h2>
+          <div class="gold-divider line-draw delay-2"></div>
           <p>MKSG &amp; MRLG brings a luxury mobile perfume bar to your most special celebrations. We don't just set up a station — we create a full sensory experience that becomes the most talked-about moment of your event.</p>
           <p>Each guest gets to choose, sample, and take home their very own bottle of inspired perfume as a souvenir. A scent they'll carry long after the music ends and the flowers fade.</p>
           <div class="about-stats">
@@ -1075,7 +1130,7 @@
             </div>
           </div>
         </div>
-        <div class="about-image-wrap fade-in fade-in-delay-2">
+        <div class="about-image-wrap slide-right delay-2">
           <img src="images/setup-peach.png" alt="MKSG & MRLG peach debut perfume bar setup" />
         </div>
       </div>
@@ -1087,15 +1142,15 @@
     <div class="section-inner">
       <div class="services-header">
         <div>
-          <p class="section-label fade-in">What We Offer</p>
-          <h2 class="section-title fade-in fade-in-delay-1">Everything Included,<br><em>Nothing Extra to Worry About</em></h2>
+          <p class="section-label reveal-up">What We Offer</p>
+          <h2 class="section-title reveal-up delay-1">Everything Included,<br><em>Nothing Extra to Worry About</em></h2>
         </div>
         <a href="#contact" class="btn-outline fade-in" style="flex-shrink:0;">Get a Quote</a>
       </div>
       <div class="services-grid">
 
         <!-- Card 1 -->
-        <div class="service-card fade-in">
+        <div class="service-card scale-in">
           <span class="service-num">01</span>
           <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
             <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
@@ -1106,7 +1161,7 @@
         </div>
 
         <!-- Card 2 -->
-        <div class="service-card fade-in fade-in-delay-1">
+        <div class="service-card scale-in delay-1">
           <span class="service-num">02</span>
           <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
             <path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/>
@@ -1116,7 +1171,7 @@
         </div>
 
         <!-- Card 3 -->
-        <div class="service-card fade-in fade-in-delay-2">
+        <div class="service-card scale-in delay-2">
           <span class="service-num">03</span>
           <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
             <path d="M15 10l4.553-2.069A1 1 0 0121 8.82v6.36a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/>
@@ -1126,7 +1181,7 @@
         </div>
 
         <!-- Card 4 -->
-        <div class="service-card fade-in fade-in-delay-3">
+        <div class="service-card scale-in delay-3">
           <span class="service-num">04</span>
           <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
             <rect x="3" y="3" width="18" height="18" rx="1"/>
@@ -1137,7 +1192,7 @@
         </div>
 
         <!-- Card 5 -->
-        <div class="service-card fade-in fade-in-delay-4">
+        <div class="service-card scale-in delay-4">
           <span class="service-num">05</span>
           <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
             <path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/>
@@ -1154,32 +1209,32 @@
   <!-- GALLERY -->
   <section class="gallery" id="gallery">
     <div class="section-inner">
-      <div class="gallery-header fade-in">
+      <div class="gallery-header reveal-up">
         <p class="section-label">Our Work</p>
         <h2 class="section-title">Every Setup,<br><em>A Work of Art</em></h2>
         <div class="gold-divider"></div>
         <p class="section-desc" style="margin: 0 auto;">We style each perfume bar to match the color, theme, and mood of your event — no two setups are ever the same.</p>
       </div>
       <div class="gallery-grid">
-        <div class="gallery-item fade-in">
+        <div class="gallery-item slide-left">
           <img src="images/setup-red.png" alt="Red and white debut perfume bar setup" loading="lazy" />
           <div class="gallery-overlay">
             <span class="gallery-overlay-text">Debut · Red &amp; White</span>
           </div>
         </div>
-        <div class="gallery-item fade-in fade-in-delay-1">
+        <div class="gallery-item fade-in delay-1">
           <img src="images/setup-peach.png" alt="Peach debut perfume bar setup" loading="lazy" />
           <div class="gallery-overlay">
             <span class="gallery-overlay-text">Debut · Peach &amp; Gold</span>
           </div>
         </div>
-        <div class="gallery-item fade-in fade-in-delay-2">
+        <div class="gallery-item fade-in delay-2">
           <img src="images/setup-blue.png" alt="Blue and white baptismal perfume bar setup" loading="lazy" />
           <div class="gallery-overlay">
             <span class="gallery-overlay-text">Baptismal · Sky Blue</span>
           </div>
         </div>
-        <div class="gallery-item fade-in fade-in-delay-3">
+        <div class="gallery-item slide-right delay-3">
           <img src="images/setup-pink.png" alt="Pink wedding perfume bar setup" loading="lazy" />
           <div class="gallery-overlay">
             <span class="gallery-overlay-text">Wedding · Blush Pink</span>
@@ -1192,21 +1247,21 @@
   <!-- PRODUCTS -->
   <section class="products" id="products">
     <div class="section-inner">
-      <div class="products-header fade-in">
+      <div class="products-header reveal-up">
         <p class="section-label">Our Fragrances</p>
         <h2 class="section-title">Inspired <em>Perfumes</em></h2>
         <div class="gold-divider"></div>
         <p class="products-tagline">Dare to Be Different &nbsp;·&nbsp; Unstoppable Aroma</p>
       </div>
       <div class="products-grid">
-        <div class="product-item fade-in">
+        <div class="product-item slide-left">
           <img src="images/perfume-bottles.png" alt="MKSG & MRLG 50ml EDP perfume bottles" loading="lazy" />
           <div class="product-label">
             <h3>Eau de Parfum</h3>
             <p>50ml · For Him &amp; For Her</p>
           </div>
         </div>
-        <div class="product-item fade-in fade-in-delay-2">
+        <div class="product-item slide-right delay-2">
           <img src="images/rollers.png" alt="MKSG & MRLG 20ml roller perfumes" loading="lazy" />
           <div class="product-label">
             <h3>Perfume Rollers</h3>
@@ -1230,7 +1285,7 @@
         </div>
         <div class="events-badges">
 
-          <div class="event-badge fade-in fade-in-delay-1">
+          <div class="event-badge scale-in delay-1">
             <svg class="event-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
               <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/>
             </svg>
@@ -1238,7 +1293,7 @@
             <p>18th birthday celebrations</p>
           </div>
 
-          <div class="event-badge fade-in fade-in-delay-2">
+          <div class="event-badge scale-in delay-2">
             <svg class="event-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
               <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
             </svg>
@@ -1246,7 +1301,7 @@
             <p>Receptions &amp; ceremonies</p>
           </div>
 
-          <div class="event-badge fade-in fade-in-delay-3">
+          <div class="event-badge scale-in delay-3">
             <svg class="event-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
               <circle cx="12" cy="8" r="4"/>
               <path d="M6 20v-2a6 6 0 0112 0v2"/>
@@ -1255,7 +1310,7 @@
             <p>Christenings &amp; dedications</p>
           </div>
 
-          <div class="event-badge fade-in fade-in-delay-4">
+          <div class="event-badge scale-in delay-4">
             <svg class="event-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
             </svg>
@@ -1423,16 +1478,16 @@
       });
     });
 
-    // Fade-in on scroll
+    // Scroll animations
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
-    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    document.querySelectorAll('.fade-in, .slide-left, .slide-right, .scale-in, .reveal-up, .line-draw').forEach(el => observer.observe(el));
 
     // Form submit
     function handleSubmit(e) {
